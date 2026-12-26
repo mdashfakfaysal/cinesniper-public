@@ -36,7 +36,17 @@ jobs:
       - name: Install backend dependencies
         run: pip install -r requirements.txt
       - name: Run Pytest suite
-        run: pytest -v
+        shell: bash
+        run: |
+          failures=0
+          for round in {1..10}; do
+            started=$(date +%s%3N)
+            rc=0
+            pytest -v || rc=$?
+            echo "BASELINE round=$round rc=$rc ms=$(($(date +%s%3N) - started))"
+            if [ "$rc" != 0 ]; then failures=$((failures + 1)); fi
+          done
+          test "$failures" = 0
 
   frontend-build:
     runs-on: ubuntu-latest
@@ -96,7 +106,17 @@ jobs:
           name: dashboard
           path: frontend/dist
       - name: Test the production bundle against the isolated dry-run backend
-        run: npx playwright test
+        shell: bash
+        run: |
+          failures=0
+          for round in {1..10}; do
+            started=$(date +%s%3N)
+            rc=0
+            npx playwright test || rc=$?
+            echo "BASELINE round=$round rc=$rc ms=$(($(date +%s%3N) - started))"
+            if [ "$rc" != 0 ]; then failures=$((failures + 1)); fi
+          done
+          test "$failures" = 0
 
   docker-build:
     runs-on: ubuntu-latest
