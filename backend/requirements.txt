@@ -1,5 +1,5 @@
 # Core Runtime (pinned minor/patch ranges for supply-chain safety)
-fastapi==0.165.2
+fastapi==0.168.4
 uvicorn[standard]==0.34.0
 httpx==0.28.1
 pydantic==2.11.3
