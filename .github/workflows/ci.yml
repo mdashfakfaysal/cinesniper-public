@@ -36,7 +36,7 @@ jobs:
       - name: Install backend dependencies
         run: pip install -r requirements.txt
       - name: Run Pytest suite
-        run: pytest -v
+        run: time pytest -v
 
   frontend-build:
     runs-on: ubuntu-latest
@@ -91,13 +91,13 @@ jobs:
           backend=$!
           npm ci
           # The default headless Chromium project only uses the headless shell.
-          npx playwright install --with-deps --only-shell chromium &
+          npx playwright install --only-shell chromium &
           browser=$!
           npm run build
           wait "$backend"
           wait "$browser"
       - name: Test the production bundle against the isolated dry-run backend
-        run: npx playwright test
+        run: time npx playwright test
 
   docker-build:
     runs-on: ubuntu-latest

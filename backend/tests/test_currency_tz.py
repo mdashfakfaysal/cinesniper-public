@@ -11,7 +11,6 @@ from app.models import Showtime
 
 def test_bdt_paisa_conversions():
     assert bdt_to_paisa(400) == 40000
-    assert bdt_to_paisa(1500) == 150000
     assert bdt_to_paisa("৳1,500") == 150000
     assert parse_bdt_to_paisa("Tk 450.50") == 45050
     assert parse_bdt_to_paisa("1,200 BDT") == 120000

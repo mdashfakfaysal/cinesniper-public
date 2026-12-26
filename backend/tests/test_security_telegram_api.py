@@ -114,9 +114,9 @@ def api_client(api_settings: Settings) -> Iterator[TestClient]:
         yield client
 
 
-@pytest.mark.parametrize(
-    ("method", "path"),
-    [
+def test_api_requires_bearer_token(api_client: TestClient, subtests):
+    # Both requests fail before dispatch, so the matrix can share one isolated app.
+    for method, path in [
         ("GET", "/api/venues"),
         ("GET", "/api/movies"),
         ("GET", "/api/shows"),
@@ -128,14 +128,13 @@ def api_client(api_settings: Settings) -> Iterator[TestClient]:
         ("GET", "/api/settings"),
         ("POST", "/api/monitor/poll"),
         ("POST", "/api/watchlists"),
-    ],
-)
-def test_api_requires_bearer_token(method: str, path: str, api_client: TestClient):
-    missing = api_client.request(method, path)
-    assert missing.status_code == 401
-    assert missing.headers["WWW-Authenticate"] == "Bearer"
-    invalid = api_client.request(method, path, headers={"Authorization": "Bearer invalid"})
-    assert invalid.status_code == 403
+    ]:
+        with subtests.test(method=method, path=path):
+            missing = api_client.request(method, path)
+            assert missing.status_code == 401
+            assert missing.headers["WWW-Authenticate"] == "Bearer"
+            invalid = api_client.request(method, path, headers={"Authorization": "Bearer invalid"})
+            assert invalid.status_code == 403
 
 
 def test_api_token_guard_under_reverse_proxy_prefix(api_settings: Settings):
