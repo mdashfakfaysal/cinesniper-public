@@ -91,7 +91,7 @@ jobs:
         run: npm ci
       - name: Install Chromium with browser dependencies
         run: npx playwright install --with-deps chromium
-      - uses: actions/download-artifact@v5
+      - uses: actions/download-artifact@v8
         with:
           name: dashboard
           path: frontend/dist
