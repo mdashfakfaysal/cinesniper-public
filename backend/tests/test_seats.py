@@ -81,7 +81,6 @@ def test_front_row_is_penalized_relative_to_middle_rows():
     assert recs
     top = recs[0]
     assert top.row in {"E", "F", "G"}
-    assert top.row != "A"
     assert top.is_adjacent is True
     assert any("horizontal center" in r.lower() for r in top.reasons)
 
