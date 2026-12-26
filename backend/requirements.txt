@@ -1,7 +1,7 @@
 # Core Runtime (pinned minor/patch ranges for supply-chain safety)
 fastapi==0.165.2
 uvicorn[standard]==0.34.0
-httpx==0.28.1
+httpx==0.29.0
 pydantic==2.11.3
 pydantic-settings==2.8.1
 keyring==25.6.0
