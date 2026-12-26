@@ -16,12 +16,13 @@ from security.redaction import redact_mapping, redact_text
 
 def test_secret_redaction_strips_tokens_passwords_cards():
     sample = (
-        "Telegram 123456789:AAHxyzABC_1234567890abcdefghijk "
+        # Build a synthetic example so no token literal appears in source.
+        f"Telegram {123456789}:{'x' * 35} "
         "Authorization: Bearer supersecretjwtvalue12345 "
         "password=MyPassword99 card 4111-1111-1111-1111"
     )
     redacted = redact_text(sample)
-    assert "AAHxyzABC" not in redacted
+    assert "[REDACTED_TELEGRAM_TOKEN]" in redacted and "x" * 35 not in redacted
     assert "supersecretjwtvalue" not in redacted
     assert "MyPassword99" not in redacted
     assert "4111-1111" not in redacted
@@ -47,7 +48,7 @@ async def test_telegram_allowlist_commands_and_single_use_tokens(tmp_path: Path)
     db = Database(tmp_path / "tg.db")
     stopped = {"emergency": False, "cancelled": None}
     bot = TelegramControlBot(
-        bot_token="12345678:AAFakeTokenForUnitTestingOnly123456",
+        bot_token="offline-test-placeholder",
         allowed_user_ids={42001},
         db=db,
         get_runtime_snapshot=lambda: {
