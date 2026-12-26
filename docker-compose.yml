@@ -1,0 +1,23 @@
+services:
+  cinesniper:
+    build: .
+    container_name: cinesniper
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - TZ=Asia/Dhaka
+      - CINESNIPER_HOST=0.0.0.0
+      - CINESNIPER_PORT=8420
+      - CINESNIPER_DESKTOP_NOTIFICATIONS=false
+    ports:
+      # Bind loopback by default so the dashboard is not exposed on public interfaces
+      - "127.0.0.1:8420:8420"
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

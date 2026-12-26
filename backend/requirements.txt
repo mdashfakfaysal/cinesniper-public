@@ -1,0 +1,13 @@
+# Core Runtime (pinned minor/patch ranges for supply-chain safety)
+fastapi==0.165.2
+uvicorn[standard]==0.34.0
+httpx==0.28.1
+pydantic==2.11.3
+pydantic-settings==2.8.1
+keyring==25.6.0
+tzdata==2025.2
+
+# Testing & Performance Measurement
+pytest==9.2.0
+pytest-asyncio==1.5.0
+psutil==7.0.0

@@ -1,0 +1,133 @@
+/* ==========================================================================
+   CineSniper Design Tokens — "Projection Room"
+   A warm, low-light cinema palette: velvet crimson, projector gold,
+   ivory type on near-black. Every colour, radius, shadow and motion curve
+   used by app.css lives here as a --cs-* custom property.
+   ========================================================================== */
+:root {
+  color-scheme: dark;
+
+  /* ---- Surfaces (darkest → lightest) ---------------------------------- */
+  --cs-bg-canvas: #08070a;
+  --cs-bg-surface-subtle: #0d0c10;
+  --cs-bg-surface: #121116;
+  --cs-bg-surface-elevated: #19171e;
+  --cs-bg-surface-raised: #211e27;
+  --cs-bg-overlay: rgba(6, 5, 8, 0.72);
+  --cs-border-subtle: rgba(255, 238, 225, 0.07);
+  --cs-border-strong: rgba(255, 238, 225, 0.14);
+  --cs-border-focus: rgba(243, 192, 99, 0.65);
+
+  /* ---- Typography ------------------------------------------------------ */
+  --cs-text-primary: #f4efe9;
+  --cs-text-secondary: #aaa2a6;
+  --cs-text-muted: #6f686e;
+  --cs-text-inverse: #120d07;
+  --cs-font-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --cs-font-sans: "Inter Variable", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --cs-font-mono: ui-monospace, "Cascadia Code", "JetBrains Mono", "SF Mono", Consolas, monospace;
+
+  --cs-text-2xs: 10.5px;
+  --cs-text-xs: 11.5px;
+  --cs-text-sm: 12.5px;
+  --cs-text-md: 14px;
+  --cs-text-lg: 16px;
+  --cs-text-xl: 20px;
+  --cs-text-2xl: 28px;
+  --cs-text-3xl: clamp(34px, 4.2vw, 52px);
+  --cs-text-hero: clamp(38px, 5.4vw, 72px);
+
+  /* ---- Brand & semantic accents --------------------------------------- */
+  --cs-accent-primary: #e8364f;          /* velvet crimson */
+  --cs-accent-primary-hover: #ff4d65;
+  --cs-accent-primary-deep: #5c0f1d;
+  --cs-accent-primary-soft: rgba(232, 54, 79, 0.14);
+  --cs-accent-gold: #f3c063;             /* projector light */
+  --cs-accent-gold-soft: rgba(243, 192, 99, 0.14);
+  --cs-accent-gold-glow: rgba(243, 192, 99, 0.45);
+
+  --cs-status-ok: #3ddc97;
+  --cs-status-ok-soft: rgba(61, 220, 151, 0.12);
+  --cs-status-warn: #f5a524;
+  --cs-status-warn-soft: rgba(245, 165, 36, 0.13);
+  --cs-status-danger: #ff5a5f;
+  --cs-status-danger-soft: rgba(255, 90, 95, 0.13);
+  --cs-status-info: #7cc8ff;
+  --cs-status-info-soft: rgba(124, 200, 255, 0.12);
+
+  /* Simulated / Dry-Run hazard treatment — must stay unmistakable */
+  --cs-sim-fg: #ffd27a;
+  --cs-sim-bg: #2a1d05;
+  --cs-sim-stripe-a: #f5a524;
+  --cs-sim-stripe-b: #1a1203;
+
+  /* ---- Auditorium seat map -------------------------------------------- */
+  --cs-screen-glow: #fbe3b0;
+  --cs-seat-available: #24202b;
+  --cs-seat-available-top: #332d3c;
+  --cs-seat-available-border: rgba(255, 238, 225, 0.12);
+  --cs-seat-hover: #3b3446;
+  --cs-seat-recommended: #f3c063;
+  --cs-seat-recommended-ink: #1f1504;
+  --cs-seat-alternative: #7cc8ff;
+  --cs-seat-locked: #ff7a85;
+  --cs-seat-booked: #17151b;
+  --cs-seat-wheelchair: #9d8cff;
+  --cs-seat-inspect: #ffffff;
+  --cs-seat-w: 30px;
+  --cs-seat-h: 28px;
+  --cs-seat-gap: 5px;
+
+  /* Category tints (thin top rail on each seat) */
+  --cs-cat-regular: #8a8390;
+  --cs-cat-premium: #c9a6ff;
+  --cs-cat-semi-recliner: #ff9f6e;
+  --cs-cat-recliner: #ff7aa8;
+  --cs-cat-vip: #f3c063;
+  --cs-cat-royal: #ffd98a;
+
+  /* ---- Spacing, radii, elevation -------------------------------------- */
+  --cs-space-1: 4px;
+  --cs-space-2: 8px;
+  --cs-space-3: 12px;
+  --cs-space-4: 16px;
+  --cs-space-5: 20px;
+  --cs-space-6: 24px;
+  --cs-space-8: 32px;
+  --cs-space-10: 40px;
+  --cs-space-12: 48px;
+
+  --cs-radius-xs: 4px;
+  --cs-radius-sm: 8px;
+  --cs-radius-md: 12px;
+  --cs-radius-lg: 18px;
+  --cs-radius-xl: 26px;
+  --cs-radius-pill: 999px;
+
+  --cs-shadow-card: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 18px 40px -24px rgba(0, 0, 0, 0.8);
+  --cs-shadow-pop: 0 24px 60px -12px rgba(0, 0, 0, 0.75), 0 0 0 1px var(--cs-border-strong);
+  --cs-shadow-poster: 0 22px 40px -18px rgba(0, 0, 0, 0.9);
+  --cs-glow-crimson: 0 0 0 1px rgba(232, 54, 79, 0.5), 0 10px 30px -8px rgba(232, 54, 79, 0.55);
+  --cs-glow-gold: 0 0 0 1px rgba(243, 192, 99, 0.55), 0 0 22px -2px rgba(243, 192, 99, 0.5);
+
+  /* ---- Layout ---------------------------------------------------------- */
+  --cs-sidebar-width: 248px;
+  --cs-content-max: 1480px;
+  --cs-topbar-h: 56px;
+  --cs-tabbar-h: 64px;
+
+  /* ---- Motion ---------------------------------------------------------- */
+  --cs-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --cs-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --cs-dur-fast: 140ms;
+  --cs-dur-base: 240ms;
+  --cs-dur-slow: 520ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --cs-dur-fast: 0ms;
+    --cs-dur-base: 0ms;
+    --cs-dur-slow: 0ms;
+  }
+}
